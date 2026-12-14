@@ -38,6 +38,8 @@ type NodeMeta struct {
 	Category      string
 	Type          string // node type. Eg page or post
 	Theme         string // a custom template file inside theme directory without extension
+
+	Params map[string]interface{} `toml:"-"` // every front matter key, including ones without a field above
 }
 
 // Node hold information of a specifc page we are rendering
@@ -86,6 +88,7 @@ func (n *Node) Parse() {
 
 	n.Meta = &NodeMeta{}
 	toml.Decode(string(part[1]), n.Meta)
+	toml.Decode(string(part[1]), &n.Meta.Params)
 
 	n.Meta.DateFormatted = n.Meta.Date.Format("2006 Jan 02")
 	n.Meta.Category = n.BaseDirectory
